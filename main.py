@@ -1,33 +1,19 @@
-from aiogram import Bot, Dispatcher, F
-from config import BOT_TOKEN
+from aiogram import Bot, Dispatcher, Router
+from config import TELEGRAM_BOT_TOKEN
 from aiogram.types import Message
 from aiogram.filters import Command
 import asyncio
 import logging
+from handlers import router
+from states.states import RegistrationProfile
 
-bot = Bot(token=BOT_TOKEN)
+
+bot = Bot(token=TELEGRAM_BOT_TOKEN)
 dp = Dispatcher()
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+dp.include_router(router)
 
-
-@dp.message(Command('start'))
-async def cmd_start(message: Message):
-    await message.answer('Привет')
-
-
-@dp.message(Command('help'))
-async def cmd_help(message: Message):
-    help_text = """
-    /start - начать
-    /asd - asd
-    /asd - gfdfd
-    """
-    await message.answer(help_text)
-
-
-@dp.message(F.text)
-async def cmd_text(message: Message):
-    await message.answer(f'->{message.text}')
+logging.basicConfig(level=logging.INFO
+                    , format='%(asctime)s - %(levelname)s - %(message)s')
 
 
 async def main():

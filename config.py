@@ -3,5 +3,6 @@ import os
 
 dotenv.load_dotenv()
 
-BOT_TOKEN = os.getenv("BOT_TOKEN")
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 
+II_BOT_TOKEN = os.getenv("II_BOT_TOKEN")
